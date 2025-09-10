@@ -9,7 +9,7 @@ const styles = {
         height: '200px',
         background: '#f5f5f5',
         borderRadius: '12px',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
         padding: '24px',
         fontFamily: '"Segoe UI", "Roboto", "Arial", sans-serif',
     },

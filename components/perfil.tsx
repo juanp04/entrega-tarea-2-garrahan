@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
-const Perfil: React.FC = () => {
+export default function Perfil() {
     const [nombre, setNombre] = useState("Juan Pérez");
     const [modalAbierto, setModalAbierto] = useState(false);
     const [nuevoNombre, setNuevoNombre] = useState(nombre);
@@ -10,9 +11,7 @@ const Perfil: React.FC = () => {
         setModalAbierto(true);
     };
 
-    const cerrarModal = () => {
-        setModalAbierto(false);
-    };
+    const cerrarModal = () => setModalAbierto(false);
 
     const guardarNombre = () => {
         setNombre(nuevoNombre);
@@ -20,113 +19,108 @@ const Perfil: React.FC = () => {
     };
 
     return (
-        <div className="perfil-container">
-            <h2 className="perfil-nombre">{nombre}</h2>
-            <button className="perfil-btn" onClick={abrirModal}>
-                Cambiar nombre
-            </button>
+        <View style={[styles.container, styles.shadow]}>
+            <Text style={styles.nombre}>{nombre}</Text>
 
-            {modalAbierto && (
-                <div className="modal-overlay">
-                    <div className="modal-content">
-                        <h3>Cambiar nombre</h3>
-                        <input
-                            type="text"
+            <TouchableOpacity style={[styles.boton, styles.shadow]} onPress={abrirModal}>
+                <Text style={styles.botonTexto}>Cambiar nombre</Text>
+            </TouchableOpacity>
+
+            <Modal
+                visible={modalAbierto}
+                transparent
+                animationType="fade"
+                onRequestClose={cerrarModal}
+            >
+                <View style={styles.overlay}>
+                    <View style={[styles.modal, styles.shadow]}>
+                        <Text style={styles.modalTitulo}>Cambiar nombre</Text>
+                        <TextInput
+                            style={styles.input}
                             value={nuevoNombre}
-                            onChange={(e) => setNuevoNombre(e.target.value)}
-                            className="modal-input"
+                            onChangeText={setNuevoNombre}
                         />
-                        <div className="modal-actions">
-                            <button className="modal-btn" onClick={guardarNombre}>
-                                Guardar
-                            </button>
-                            <button className="modal-btn" onClick={cerrarModal}>
-                                Cancelar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
-            <style>{`
-                    .perfil-container {
-                        padding: 20px;
-                        max-width: 340px;
-                        margin: 40px auto;
-                        background: '#f5f5f5';
-                        border-radius: 8px;
-                        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-                        text-align: center;
-                    }
-                    .perfil-nombre {
-                        font-weight: 600;
-                        margin-bottom: 12px;
-                        font-size: 2rem;
-                        font-family: "Segoe UI", "Arial", sans-serif;
-                        color: #222;
-                    }
-                    .perfil-btn {
-                        padding: 8px 20px;
-                        background: #2563eb;
-                        color: #fff;
-                        border: none;
-                        border-radius: 6px;
-                        cursor: pointer;
-                        font-size: 1rem;
-                        margin-top: 8px;
-                        transition: background 0.2s;
-                    }
-                    .perfil-btn:hover {
-                        background: #1e40af;
-                    }
-                    .modal-overlay {
-                        position: fixed;
-                        top: 0;
-                        left: 0;
-                        width: 100vw;
-                        height: 100vh;
-                        background: rgba(0,0,0,0.18);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        z-index: 1000;
-                    }
-                    .modal-content {
-                        background: #fff;
-                        padding: 28px 20px;
-                        border-radius: 8px;
-                        min-width: 280px;
-                        box-shadow: 0 4px 16px rgba(0,0,0,0.10);
-                        text-align: center;
-                    }
-                    .modal-input {
-                        width: 100%;
-                        padding: 8px;
-                        margin-bottom: 14px;
-                        border: 1px solid #d1d5db;
-                        border-radius: 6px;
-                        font-size: 1rem;
-                    }
-                    .modal-actions {
-                        display: flex;
-                        gap: 10px;
-                        justify-content: center;
-                    }
-                    .modal-btn {
-                        padding: 8px 16px;
-                        background: #2563eb;
-                        color: #fff;
-                        border: none;
-                        border-radius: 6px;
-                        cursor: pointer;
-                        font-size: 1rem;
-                        transition: background 0.2s;
-                    }
-                    .modal-btn:hover {
-                        background: #1e40af;
-                    }
-                `}</style>
-        </div>
+                        <View style={styles.modalAcciones}>
+                            <TouchableOpacity style={[styles.boton, styles.shadow]} onPress={guardarNombre}>
+                                <Text style={styles.botonTexto}>Guardar</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={[styles.boton, styles.shadow]} onPress={cerrarModal}>
+                                <Text style={styles.botonTexto}>Cancelar</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
+        </View>
     );
-};
+}
 
-export default Perfil;
+const styles = StyleSheet.create({
+    container: {
+        padding: 20,
+        maxWidth: 340,
+        alignSelf: "center",
+        backgroundColor: "#f5f5f5",
+        borderRadius: 8,
+        marginTop: 40,
+        alignItems: "center",
+    },
+    nombre: {
+        fontWeight: "600",
+        marginBottom: 12,
+        fontSize: 24,
+        color: "#222",
+    },
+    boton: {
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        backgroundColor: "#2563eb",
+        borderRadius: 6,
+        marginTop: 8,
+    },
+    botonTexto: {
+        color: "#fff",
+        fontSize: 16,
+        fontWeight: "600",
+    },
+    overlay: {
+        flex: 1,
+        backgroundColor: "rgba(0,0,0,0.18)",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    modal: {
+        backgroundColor: "#fff",
+        padding: 20,
+        borderRadius: 8,
+        minWidth: 280,
+        alignItems: "center",
+    },
+    modalTitulo: {
+        fontSize: 18,
+        fontWeight: "600",
+        marginBottom: 14,
+    },
+    input: {
+        width: "100%",
+        borderWidth: 1,
+        borderColor: "#d1d5db",
+        borderRadius: 6,
+        padding: 8,
+        fontSize: 16,
+        marginBottom: 14,
+    },
+    modalAcciones: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        width: "100%",
+        marginTop: 10,
+    },
+    shadow: {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 4,
+        elevation: 2,
+    }
+});
